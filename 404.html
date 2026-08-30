@@ -204,7 +204,8 @@
     let path_letter = ["Pr"];
     for (let i = 0;i<path_letter.length;i++) {
         let re1 = new RegExp(path_letter[i], "i");
-        if (page.split(re1).length >= 2) {
+        let lst = page.split(re1);
+        if (lst.length >= 2 && lst[lst.length-1] == "") {
             flag = 1;
             $(function () {
                 $("title").text("跳转中……");
@@ -230,7 +231,8 @@
         text = "您访问的 Voldemort230102.github.io 下的 " + page + " 页面不存在";
         for (let i = 0; i < path_doing.length; i++) {
             let re2 = new RegExp(path_doing[i], "i");
-            if (page.split(re2).length >= 2) {
+            let lst = page.split(re2);
+            if (lst.length >= 2 && lst[lst.length-1] == "") {
                 text = "您访问的 Voldemort230102.github.io 下的 " + path_doing[i] + " 页面还未建立完成";
                 $("#c1").html($("#c1").html() + '<p style="text-align: center; font-size: 20px;">沧溟 正在全力编写，并马上将会发布</p>');
             }
